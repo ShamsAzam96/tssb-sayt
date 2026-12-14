@@ -1,0 +1,112 @@
+backend:
+  name: github
+  repo: ShamsAzam96/tssb-sayt
+  branch: main
+  commit_messages:
+    create: "Qo'shildi: {{collection}} «{{slug}}»"
+    update: "Yangilandi: {{collection}} «{{slug}}»"
+    delete: "O'chirildi: {{collection}} «{{slug}}»"
+    uploadMedia: "Fayl yuklandi: {{path}}"
+    deleteMedia: "Fayl o'chirildi: {{path}}"
+
+locale: en
+site_url: https://tssb.uz
+display_url: https://tssb.uz
+media_folder: uploads
+public_folder: ""
+
+collections:
+  - name: content
+    label: "Sayt mazmuni"
+    editor: { preview: false }
+    files:
+      - name: news
+        label: "Yangiliklar"
+        file: data/news.json
+        fields:
+          - label: "Yangiliklar"
+            name: items
+            widget: list
+            add_to_top: true
+            summary: "{{fields.date}} — {{fields.title.uz}}"
+            fields:
+              - { label: "Sana", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: "Sarlavha", name: title, widget: object, collapsed: false, fields: &mlf [ { label: "O'zbek (lotin)", name: uz, widget: string }, { label: "Ўзбек (кирилл)", name: oz, widget: string, required: false }, { label: "Русский", name: ru, widget: string, required: false } ] }
+              - { label: "Matn", name: body, widget: object, collapsed: false, fields: &mltf [ { label: "O'zbek (lotin)", name: uz, widget: text }, { label: "Ўзбек (кирилл)", name: oz, widget: text, required: false }, { label: "Русский", name: ru, widget: text, required: false } ] }
+              - { label: "Rasm", name: image, widget: image, required: false }
+
+      - name: leaders
+        label: "Rahbariyat"
+        file: data/leaders.json
+        fields:
+          - label: "Rahbarlar"
+            name: items
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "F.I.Sh.", name: name, widget: string }
+              - { label: "Lavozimi", name: position, widget: object, collapsed: false, fields: *mlf }
+              - { label: "Qabul kunlari", name: reception, widget: object, collapsed: false, fields: *mlf, required: false }
+              - { label: "Telefon", name: phone, widget: string, required: false }
+              - { label: "Surat", name: photo, widget: image, required: false }
+
+      - name: clinics
+        label: "Tibbiyot muassasalari"
+        file: data/clinics.json
+        fields:
+          - label: "Muassasalar"
+            name: items
+            widget: list
+            summary: "{{fields.name.uz}}"
+            fields:
+              - { label: "Nomi", name: name, widget: object, collapsed: false, fields: *mlf }
+              - { label: "Manzil", name: address, widget: object, collapsed: false, fields: *mlf, required: false }
+              - { label: "Rahbari", name: head, widget: string, required: false }
+              - { label: "Telefon", name: phone, widget: string, required: false }
+              - { label: "Ish vaqti", name: hours, widget: string, required: false }
+              - { label: "Kenglik (xarita)", name: lat, widget: string, required: false }
+              - { label: "Uzunlik (xarita)", name: lng, widget: string, required: false }
+
+      - name: docs
+        label: "Hujjatlar"
+        file: data/docs.json
+        fields:
+          - label: "Hujjatlar"
+            name: items
+            widget: list
+            add_to_top: true
+            summary: "{{fields.date}} — {{fields.title.uz}}"
+            fields:
+              - { label: "Hujjat nomi", name: title, widget: object, collapsed: false, fields: *mlf }
+              - { label: "Raqami", name: number, widget: string, required: false }
+              - { label: "Sanasi", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: "Fayl", name: file, widget: file, required: false }
+
+      - name: vacancies
+        label: "Bo'sh ish o'rinlari"
+        file: data/vacancies.json
+        fields:
+          - label: "Vakansiyalar"
+            name: items
+            widget: list
+            add_to_top: true
+            summary: "{{fields.title.uz}}"
+            fields:
+              - { label: "Lavozim", name: title, widget: object, collapsed: false, fields: *mlf }
+              - { label: "Talablar va shartlar", name: body, widget: object, collapsed: false, fields: *mltf }
+              - { label: "Maosh", name: salary, widget: string, required: false }
+
+      - name: settings
+        label: "Sozlamalar"
+        file: data/settings.json
+        fields:
+          - { label: "Tepada «test rejimi» yozuvi", name: testmode, widget: boolean, default: true }
+          - { label: "Asosiy telefon", name: phone, widget: string }
+          - { label: "Ishonch telefoni", name: hotline, widget: string }
+          - { label: "E-mail", name: email, widget: string }
+          - { label: "Telegram kanal havolasi", name: telegram, widget: string, required: false }
+          - { label: "Kenglik (xarita)", name: lat, widget: string, required: false }
+          - { label: "Uzunlik (xarita)", name: lng, widget: string, required: false }
+          - { label: "Manzil", name: address, widget: object, collapsed: false, fields: *mlf }
+          - { label: "Ish vaqti", name: hours, widget: object, collapsed: false, fields: *mlf }
+          - { label: "Bo'lim haqida matn", name: about, widget: object, collapsed: false, fields: *mltf }
