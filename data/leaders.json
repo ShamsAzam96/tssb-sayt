@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "name": "F.S.Fayzullayev",
+      "photo": "",
+      "phone": "+998 77 102 32 73",
+      "position": { "uz": "Bo'lim boshlig'i", "oz": "Бўлим бошлиғи", "ru": "Начальник отдела" },
+      "reception": { "uz": "Seshanba, 10:00–12:00", "oz": "Сешанба, 10:00–12:00", "ru": "Вторник, 10:00–12:00" }
+    }
+  ]
+}

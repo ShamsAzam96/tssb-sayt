@@ -1,0 +1,16 @@
+{
+  "phone": "+998 77 102 32 73",
+  "hotline": "+998 77 102 32 73",
+  "email": "info@bulungur-ssb.uz",
+  "telegram": "",
+  "lat": "39.7614",
+  "lng": "67.2717",
+  "testmode": true,
+  "address": { "uz": "Samarqand viloyati, Bulung'ur tumani", "oz": "Самарқанд вилояти, Булунғур тумани", "ru": "Самаркандская область, Булунгурский район" },
+  "hours": { "uz": "Dushanba–Juma, 09:00–18:00", "oz": "Душанба–Жума, 09:00–18:00", "ru": "Понедельник–Пятница, 09:00–18:00" },
+  "about": {
+    "uz": "Bulung'ur tuman sog'liqni saqlash bo'limi tumandagi davlat tibbiyot muassasalari faoliyatini muvofiqlashtiradi, aholiga sifatli va qulay tibbiy yordam ko'rsatilishini nazorat qiladi, profilaktika va emlash dasturlarini amalga oshiradi.",
+    "oz": "Булунғур туман соғлиқни сақлаш бўлими тумандаги давлат тиббиёт муассасалари фаолиятини мувофиқлаштиради, аҳолига сифатли ва қулай тиббий ёрдам кўрсатилишини назорат қилади, профилактика ва эмлаш дастурларини амалга оширади.",
+    "ru": "Отдел здравоохранения Булунгурского района координирует деятельность государственных медицинских учреждений района, контролирует оказание населению качественной и доступной медицинской помощи, реализует программы профилактики и вакцинации."
+  }
+}

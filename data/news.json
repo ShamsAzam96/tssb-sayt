@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "date": "2026-12-14",
+      "image": "",
+      "title": { "uz": "Sayt ishga tushirildi", "oz": "Сайт ишга туширилди", "ru": "Сайт запущен" },
+      "body": {
+        "uz": "Bo'limning rasmiy veb-sayti ishga tushirildi. Endi murojaatlarni onlayn yuborish mumkin.",
+        "oz": "Бўлимнинг расмий веб-сайти ишга туширилди. Энди мурожаатларни онлайн юбориш мумкин.",
+        "ru": "Запущен официальный веб-сайт отдела. Теперь обращения можно отправлять онлайн."
+      }
+    }
+  ]
+}
