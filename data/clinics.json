@@ -1,3 +1,55 @@
 {
-  "items": []
+  "items": [
+    {
+      "name": {
+        "uz": "1-son oilaviy poliklinika"
+      },
+      "address": {
+        "uz": "Bulung`ur tuman Guliston MFY"
+      },
+      "head": "Axmedov Farxod",
+      "phone": "557051199",
+      "hours": "08:00 - 16:00 gacha"
+    },
+    {
+      "name": {
+        "uz": "2-son oilaviy poliklinika"
+      },
+      "address": {
+        "uz": "Bulung`ur tumani"
+      }
+    },
+    {
+      "name": {
+        "uz": "3-son oilaviy poliklinika"
+      },
+      "address": {
+        "uz": "Bulung`ur tumani"
+      }
+    },
+    {
+      "name": {
+        "uz": "4-son oilaviy poliklinika"
+      },
+      "address": {
+        "uz": "Bulung`ur tumani"
+      }
+    },
+    {
+      "name": {
+        "uz": "5-son oilaviy poliklinika"
+      },
+      "address": {
+        "uz": "Bulung`ur tumani"
+      }
+    },
+    {
+      "name": {
+        "uz": "6-son oilaviy poliklinika"
+      },
+      "address": {
+        "uz": "Bulung`ur tumani"
+      }
+    }
+  ]
 }
