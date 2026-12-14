@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulung'ur tuman sog'liqni saqlash bo'limi</title>
+<meta name="description" content="Bulung'ur tuman sog'liqni saqlash bo'limi rasmiy veb-sayti">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Netlify Forms uchun yashirin forma (Netlify uni build paytida aniqlaydi) -->
+<form name="appeal" data-netlify="true" netlify-honeypot="website" hidden>
+  <input name="code"><input name="name"><input name="phone"><input name="email"><input name="subject"><textarea name="message"></textarea><input name="website">
+</form>
+
+<div id="testbar" role="status" style="background:#f5b301;color:#1a1a1a;text-align:center;font-weight:600;padding:8px 12px;font-size:15px">⚠ Sayt test rejimida ishlamoqda</div>
+<div class="flag"><i></i><i></i><i></i></div>
+<div class="topbar"><div class="wrap">
+  <span id="tb"></span>
+  <span class="tools"><button type="button" id="acc" aria-pressed="false"></button><span id="langs"></span></span>
+</div></div>
+<header class="head"><div class="wrap">
+  <a href="#home" class="brand"><span class="emblem" aria-hidden="true">✚</span><span><small id="region"></small><b id="sitename"></b></span></a>
+  <button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('menu')">☰</button>
+</div>
+<nav class="nav"><div class="wrap" id="nav"></div></nav>
+</header>
+<main class="wrap" id="main"></main>
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+
+<script>
+function boot(S) {
+var LANGS = { uz: "O'zbek", oz: 'Ўзбек', ru: 'Русский' };
+var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (x) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (x) {} } };
+var lang = LS.get('lang') || 'uz'; if (!LANGS[lang]) lang = 'uz';
+var T = {
+ site: ["Bulung'ur tuman sog'liqni saqlash bo'limi", 'Булунғур туман соғлиқни сақлаш бўлими', 'Отдел здравоохранения Булунгурского района'],
+ region: ['Samarqand viloyati', 'Самарқанд вилояти', 'Самаркандская область'],
+ home: ['Bosh sahifa', 'Бош саҳифа', 'Главная'],
+ about: ["Bo'lim haqida", 'Бўлим ҳақида', 'Об отделе'],
+ leaders: ['Rahbariyat', 'Раҳбарият', 'Руководство'],
+ news: ['Yangiliklar', 'Янгиликлар', 'Новости'],
+ clinics: ['Muassasalar', 'Муассасалар', 'Учреждения'],
+ appeal: ['Murojaat', 'Мурожаат', 'Обращение'],
+ docs: ['Hujjatlar', 'Ҳужжатлар', 'Документы'],
+ vacancies: ["Bo'sh ish o'rinlari", 'Бўш иш ўринлари', 'Вакансии'],
+ contact: ['Aloqa', 'Алоқа', 'Контакты'],
+ anticor: ['Korrupsiyaga qarshi kurash', 'Коррупцияга қарши кураш', 'Противодействие коррупции'],
+ all_news: ['Barcha yangiliklar', 'Барча янгиликлар', 'Все новости'],
+ phone: ['Telefon', 'Телефон', 'Телефон'],
+ address: ['Manzil', 'Манзил', 'Адрес'],
+ hours: ['Ish vaqti', 'Иш вақти', 'Время работы'],
+ reception: ['Qabul kunlari', 'Қабул кунлари', 'Дни приёма'],
+ head: ['Rahbari', 'Раҳбари', 'Руководитель'],
+ map: ["Xaritada ko'rish", 'Харитада кўриш', 'Показать на карте'],
+ name: ['F.I.Sh.', 'Ф.И.Ш.', 'Ф.И.О.'],
+ subject: ['Mavzu', 'Мавзу', 'Тема'],
+ message: ['Murojaat matni', 'Мурожаат матни', 'Текст обращения'],
+ send: ['Yuborish', 'Юбориш', 'Отправить'],
+ sent: ['Murojaatingiz qabul qilindi. Murojaat raqami:', 'Мурожаатингиз қабул қилинди. Мурожаат рақами:', 'Ваше обращение принято. Номер обращения:'],
+ reply_info: ["Javob ko'rsatilgan telefon yoki e-mail orqali beriladi. Holatini bilish uchun ishonch telefoniga murojaat raqamini ayting.", 'Жавоб кўрсатилган телефон ёки e-mail орқали берилади. Ҳолатини билиш учун ишонч телефонига мурожаат рақамини айтинг.', 'Ответ будет дан по указанному телефону или e-mail. Чтобы узнать статус, назовите номер обращения по телефону доверия.'],
+ hotline: ['Ishonch telefoni', 'Ишонч телефони', 'Телефон доверия'],
+ emergency: ['Tez tibbiy yordam', 'Тез тиббий ёрдам', 'Скорая помощь'],
+ download: ['Yuklab olish', 'Юклаб олиш', 'Скачать'],
+ number: ['Raqami', 'Рақами', 'Номер'],
+ date: ['Sana', 'Сана', 'Дата'],
+ salary: ['Maosh', 'Маош', 'Зарплата'],
+ empty: ["Hozircha ma'lumot yo'q", 'Ҳозирча маълумот йўқ', 'Пока нет данных'],
+ back: ['Orqaga', 'Орқага', 'Назад'],
+ access: ['Maxsus imkoniyatlar', 'Махсус имкониятлар', 'Версия для слабовидящих'],
+ error: ["Barcha majburiy maydonlarni to'g'ri to'ldiring", 'Барча мажбурий майдонларни тўғри тўлдиринг', 'Корректно заполните все обязательные поля'],
+ neterr: ["Yuborishda xatolik. Keyinroq urinib ko'ring yoki qo'ng'iroq qiling.", 'Юборишда хатолик. Кейинроқ уриниб кўринг ёки қўнғироқ қилинг.', 'Ошибка отправки. Попробуйте позже или позвоните.'],
+ wait: ["Iltimos, birozdan so'ng qayta urinib ko'ring", 'Илтимос, бироздан сўнг қайта уриниб кўринг', 'Пожалуйста, попробуйте чуть позже'],
+ appeal_info: ["Murojaatlar «Jismoniy va yuridik shaxslarning murojaatlari to'g'risida»gi Qonunga muvofiq 15 kundan 30 kungacha muddatda ko'rib chiqiladi.", 'Мурожаатлар «Жисмоний ва юридик шахсларнинг мурожаатлари тўғрисида»ги Қонунга мувофиқ 15 кундан 30 кунгача муддатда кўриб чиқилади.', 'Обращения рассматриваются в срок от 15 до 30 дней в соответствии с Законом «Об обращениях физических и юридических лиц».'],
+ anticor_text: ["Agar tibbiyot muassasalarida pora so'ralgan, xizmat uchun noqonuniy to'lov talab qilingan yoki boshqa korrupsion holatga duch kelgan bo'lsangiz, ishonch telefoniga qo'ng'iroq qiling yoki onlayn murojaat yuboring. Murojaatchi haqidagi ma'lumotlar sir saqlanadi.", 'Агар тиббиёт муассасаларида пора сўралган, хизмат учун ноқонуний тўлов талаб қилинган ёки бошқа коррупцион ҳолатга дуч келган бўлсангиз, ишонч телефонига қўнғироқ қилинг ёки онлайн мурожаат юборинг. Мурожаатчи ҳақидаги маълумотлар сир сақланади.', 'Если в медицинском учреждении у вас вымогали взятку, требовали незаконную оплату услуг или вы столкнулись с иным коррупционным проявлением, позвоните на телефон доверия или отправьте онлайн-обращение. Сведения о заявителе сохраняются в тайне.'],
+ free_care: ["Davlat kafolatlangan tibbiy yordam bepul ko'rsatiladi", 'Давлат кафолатланган тиббий ёрдам бепул кўрсатилади', 'Гарантированная государством медицинская помощь оказывается бесплатно'],
+ testmode: ['Sayt test rejimida ishlamoqda', 'Сайт тест режимида ишламоқда', 'Сайт работает в тестовом режиме'],
+ rights: ['Barcha huquqlar himoyalangan', 'Барча ҳуқуқлар ҳимояланган', 'Все права защищены']
+};
+var LI = { uz: 0, oz: 1, ru: 2 }[lang];
+function t(k) { return (T[k] || [])[LI] || k; }
+function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function ml(v) { if (v == null) return ''; if (typeof v === 'string') return v; return v[lang] || v.uz || ''; }
+function st(k) { return ml(S.settings[k]); }
+function tel(p) { return 'tel:' + String(p).replace(/[^0-9+]/g, ''); }
+function nl(s) { return e(s).replace(/\n/g, '<br>'); }
+function map(lat, lng, z) { return 'https://yandex.uz/maps/?pt=' + encodeURIComponent(lng + ',' + lat) + '&z=' + z + '&l=map'; }
+function img(f) { return f ? '<img src="uploads/' + e(f) + '" alt="" loading="lazy">' : '<div class="ph">✚</div>'; }
+S.news.forEach(function (n, i) { n.id = i + 1; });
+var news = S.news.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id; });
+function card(n) { return '<a class="card" href="#news/' + n.id + '">' + img(n.image) + '<div class="cb"><time>' + e(n.date) + '</time><h3>' + e(ml(n.title)) + '</h3></div></a>'; }
+var EMPTY = function () { return '<p class="muted">' + t('empty') + '</p>'; };
+
+var P = {
+ home: function () {
+  return '<section class="hero"><div><h1>' + t('site') + '</h1><p>' + e(st('about')) + '</p><div class="btns"><a class="btn" href="#appeal">✉ ' + t('appeal') + '</a><a class="btn ghost" href="#clinics">🏥 ' + t('clinics') + '</a></div></div>' +
+   '<div class="quick"><a href="tel:103"><b>103</b><span>' + t('emergency') + '</span></a><a href="' + tel(st('hotline')) + '"><b>' + e(st('hotline')) + '</b><span>' + t('hotline') + '</span></a><a href="#appeal"><b>✉</b><span>' + t('appeal') + '</span></a></div></section>' +
+   '<div class="notice">✔ ' + t('free_care') + '</div><h2>' + t('news') + '</h2>' + (news.length ? '' : EMPTY()) +
+   '<div class="cards">' + news.slice(0, 6).map(card).join('') + '</div><p><a href="#news">' + t('all_news') + ' →</a></p>';
+ },
+ about: function () {
+  return '<h1>' + t('about') + '</h1><div class="text">' + nl(st('about')) + '</div><h2 id="leaders">' + t('leaders') + '</h2><div class="people">' +
+   S.leaders.map(function (l) {
+    return '<div class="person">' + (l.photo ? '<img src="uploads/' + e(l.photo) + '" alt="' + e(l.name) + '">' : '<div class="ph">👤</div>') + '<div><h3>' + e(l.name) + '</h3><p class="pos">' + e(ml(l.position)) + '</p>' +
+     (ml(l.reception) ? '<p><b>' + t('reception') + ':</b> ' + e(ml(l.reception)) + '</p>' : '') +
+     (l.phone ? '<p><b>' + t('phone') + ':</b> <a href="' + tel(l.phone) + '">' + e(l.phone) + '</a></p>' : '') + '</div></div>';
+   }).join('') + '</div>';
+ },
+ news: function (id) {
+  if (id) {
+   var n = news.filter(function (x) { return String(x.id) === id; })[0];
+   if (!n) return EMPTY();
+   return '<article class="article"><a href="#news">← ' + t('back') + '</a><h1>' + e(ml(n.title)) + '</h1><time>' + e(n.date) + '</time>' + (n.image ? '<img src="uploads/' + e(n.image) + '" alt="">' : '') + '<div class="text">' + nl(ml(n.body)) + '</div></article>';
+  }
+  return '<h1>' + t('news') + '</h1>' + (news.length ? '' : EMPTY()) + '<div class="cards">' + news.map(card).join('') + '</div>';
+ },
+ clinics: function () {
+  return '<h1>' + t('clinics') + '</h1>' + (S.clinics.length ? '' : EMPTY()) + '<div class="list">' + S.clinics.map(function (c) {
+   return '<div class="item"><h3>🏥 ' + e(ml(c.name)) + '</h3>' + (ml(c.address) ? '<p>📍 ' + e(ml(c.address)) + '</p>' : '') + (c.head ? '<p><b>' + t('head') + ':</b> ' + e(c.head) + '</p>' : '') +
+    (c.phone ? '<p>☎ <a href="' + tel(c.phone) + '">' + e(c.phone) + '</a></p>' : '') + (c.hours ? '<p>🕘 ' + e(c.hours) + '</p>' : '') +
+    (c.lat && c.lng ? '<a class="btn sm" target="_blank" rel="noopener" href="' + map(c.lat, c.lng, 16) + '">' + t('map') + '</a>' : '') + '</div>';
+  }).join('') + '</div>';
+ },
+ docs: function () {
+  if (!S.docs.length) return '<h1>' + t('docs') + '</h1>' + EMPTY();
+  var D = S.docs.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  return '<h1>' + t('docs') + '</h1><table class="tbl"><tr><th>' + t('docs') + '</th><th>' + t('number') + '</th><th>' + t('date') + '</th><th></th></tr>' + D.map(function (d) {
+   return '<tr><td>' + e(ml(d.title)) + '</td><td>' + e(d.number) + '</td><td>' + e(d.date) + '</td><td>' + (d.file ? '<a href="uploads/' + e(d.file) + '" download>⬇ ' + t('download') + '</a>' : '') + '</td></tr>';
+  }).join('') + '</table>';
+ },
+ vacancies: function () {
+  return '<h1>' + t('vacancies') + '</h1>' + (S.vacancies.length ? '' : EMPTY()) + '<div class="list">' + S.vacancies.map(function (v) {
+   return '<div class="item"><h3>' + e(ml(v.title)) + '</h3>' + (v.salary ? '<p><b>' + t('salary') + ':</b> ' + e(v.salary) + '</p>' : '') + '<div class="text">' + nl(ml(v.body)) + '</div></div>';
+  }).join('') + '</div><p>' + t('phone') + ': <a href="' + tel(st('phone')) + '">' + e(st('phone')) + '</a></p>';
+ },
+ appeal: function () {
+  return '<h1>' + t('appeal') + '</h1><p class="notice">' + t('appeal_info') + '</p><div id="amsg"></div>' +
+   '<form class="form" id="af" novalidate><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off">' +
+   '<label>' + t('name') + ' *<input name="name" required maxlength="120"></label>' +
+   '<label>' + t('phone') + ' *<input name="phone" required placeholder="+998 __ ___ __ __"></label>' +
+   '<label>E-mail<input name="email" type="email" maxlength="120"></label>' +
+   '<label>' + t('subject') + '<input name="subject" maxlength="200"></label>' +
+   '<label>' + t('message') + ' *<textarea name="message" rows="7" required minlength="10" maxlength="5000"></textarea></label>' +
+   '<button class="btn">' + t('send') + '</button></form>';
+ },
+ contact: function () {
+  return '<h1>' + t('contact') + '</h1><div class="list"><div class="item"><p>📍 <b>' + t('address') + ':</b> ' + e(st('address')) + '</p>' +
+   '<p>☎ <b>' + t('phone') + ':</b> <a href="' + tel(st('phone')) + '">' + e(st('phone')) + '</a></p>' +
+   '<p>✉ <b>E-mail:</b> <a href="mailto:' + e(st('email')) + '">' + e(st('email')) + '</a></p><p>🕘 <b>' + t('hours') + ':</b> ' + e(st('hours')) + '</p>' +
+   (st('telegram') ? '<p>✈ <b>Telegram:</b> <a href="' + e(st('telegram')) + '" target="_blank" rel="noopener">' + e(st('telegram')) + '</a></p>' : '') +
+   (st('lat') ? '<a class="btn sm" target="_blank" rel="noopener" href="' + map(st('lat'), st('lng'), 15) + '">' + t('map') + '</a>' : '') + '</div></div>';
+ },
+ anticor: function () {
+  return '<h1>' + t('anticor') + '</h1><div class="alert"><p>' + t('anticor_text') + '</p><p class="big">☎ <a href="' + tel(st('hotline')) + '">' + e(st('hotline')) + '</a></p><a class="btn" href="#appeal">' + t('appeal') + '</a></div>';
+ }
+};
+
+function bindAppeal() {
+ var f = document.getElementById('af'); if (!f) return;
+ var box = document.getElementById('amsg');
+ f.onsubmit = function (ev) {
+  ev.preventDefault();
+  var d = {}; Array.prototype.forEach.call(f.elements, function (x) { if (x.name) d[x.name] = x.value.trim(); });
+  var bad = function (m) { box.innerHTML = '<div class="bad">' + e(m) + '</div>'; };
+  if (d.website) return;
+  if (Date.now() - (+LS.get('last_appeal') || 0) < 120000) return bad(t('wait'));
+  if (d.name.length < 3 || !/^[0-9 +()\-]{9,20}$/.test(d.phone) || d.message.length < 10 || (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))) return bad(t('error'));
+  var a = new Uint8Array(4); crypto.getRandomValues(a);
+  d.code = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('').toUpperCase();
+  d['form-name'] = 'appeal';
+  f.querySelector('button').disabled = true;
+  fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(d).toString() })
+   .then(function (r) {
+    if (!r.ok) throw 0;
+    LS.set('last_appeal', Date.now()); f.reset();
+    box.innerHTML = '<div class="ok">' + t('sent') + ' <b class="code">' + d.code + '</b><br>' + t('reply_info') + '</div>';
+   })
+   .catch(function () { bad(t('neterr')); })
+   .then(function () { f.querySelector('button').disabled = false; });
+ };
+}
+
+var NAV = ['home', 'about', 'news', 'clinics', 'docs', 'vacancies', 'appeal', 'contact'];
+function chrome(p) {
+ document.documentElement.lang = lang === 'ru' ? 'ru' : 'uz';
+ var tb = document.getElementById('testbar'); tb.textContent = '⚠ ' + t('testmode'); tb.hidden = S.settings.testmode === false;
+ document.getElementById('tb').innerHTML = '☎ ' + t('hotline') + ': <a href="' + tel(st('hotline')) + '">' + e(st('hotline')) + '</a> &nbsp;·&nbsp; ' + t('emergency') + ': <a href="tel:103">103</a>';
+ document.getElementById('acc').textContent = '👁 ' + t('access');
+ document.getElementById('langs').innerHTML = Object.keys(LANGS).map(function (k) { return '<a href="#" data-l="' + k + '" class="' + (k === lang ? 'on' : '') + '">' + LANGS[k] + '</a>'; }).join('');
+ document.getElementById('region').textContent = t('region');
+ document.getElementById('sitename').textContent = t('site');
+ document.getElementById('nav').innerHTML = NAV.map(function (n) { return '<a href="#' + n + '" class="' + (n === p ? 'on' : '') + '">' + t(n) + '</a>'; }).join('') +
+  '<a href="#anticor" class="red ' + (p === 'anticor' ? 'on' : '') + '">' + t('anticor') + '</a>';
+ document.getElementById('foot').innerHTML = '<div><b>' + t('site') + '</b><p>' + e(st('address')) + '</p><p>☎ ' + e(st('phone')) + ' · ' + e(st('email')) + '</p></div>' +
+  '<div><a href="#anticor">' + t('anticor') + '</a><br><a href="https://my.gov.uz" target="_blank" rel="noopener">my.gov.uz</a><br><a href="https://ssv.uz" target="_blank" rel="noopener">ssv.uz</a></div>' +
+  '<div class="muted">© ' + new Date().getFullYear() + ' · ' + t('rights') + '</div>';
+}
+function render() {
+ var h = location.hash.replace(/^#/, '').split('/'), p = P[h[0]] ? h[0] : 'home';
+ chrome(p);
+ document.getElementById('main').innerHTML = P[p](h[1]);
+ document.title = p === 'home' ? t('site') : t(p) + ' — ' + t('site');
+ document.body.classList.remove('menu');
+ bindAppeal(); window.scrollTo(0, 0);
+}
+document.getElementById('langs').onclick = function (ev) {
+ var l = ev.target.getAttribute('data-l'); if (!l) return; ev.preventDefault();
+ lang = l; LI = { uz: 0, oz: 1, ru: 2 }[l]; LS.set('lang', l); render();
+};
+var b = document.getElementById('acc');
+function a11y(on) { document.body.classList.toggle('a11y', on); b.setAttribute('aria-pressed', on); LS.set('a11y', on ? '1' : ''); }
+if (LS.get('a11y')) a11y(true);
+b.onclick = function () { a11y(!document.body.classList.contains('a11y')); };
+window.addEventListener('hashchange', render); render();
+}
+(function () {
+ var K = ['settings', 'leaders', 'news', 'clinics', 'docs', 'vacancies'];
+ Promise.all(K.map(function (k) { return fetch('data/' + k + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }); }))
+  .then(function (a) {
+   var S = { settings: a[0] };
+   K.slice(1).forEach(function (k, i) { S[k] = (a[i + 1] && a[i + 1].items) || []; });
+   boot(S);
+  })
+  .catch(function () { document.getElementById('main').innerHTML = '<p class="bad">Ma\'lumotlarni yuklashda xatolik. Sahifani yangilang.</p>'; });
+})();
+</script>
+</body></html>
