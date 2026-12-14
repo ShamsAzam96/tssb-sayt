@@ -1,9 +1,23 @@
 {
   "items": [
     {
+      "date": "2026-12-11",
+      "title": {
+        "uz": "SAYYOR QABUL: AHOLI BILAN YUZMA-YUZ MULOQOT"
+      },
+      "body": {
+        "uz": "🏥 Bulung‘ur tumani, \"Sahovat\" MFY\nBugun Bulung‘ur tuman sog‘liqni saqlash bo‘limi boshlig‘i Fazliddin Sayfullayevich Fayzullayev rahbarligida \"Sahovat\" mahalla fuqarolar yig‘inida aholi uchun sayyor qabul o‘tkazildi.\n🤝 Qabulda mahalla aholisi tibbiy xizmat sifati, dori vositalari bilan ta’minlanish, shifokor ko‘rigidan o‘tish va sog‘liqni saqlashga oid boshqa masalalar yuzasidan murojaat qildi. Ular o‘z taklif va fikrlarini ham bildirdi.\n✅ Har bir murojaat diqqat bilan tinglandi. Joyida hal qilish mumkin bo‘lgan masalalar shu yerning o‘zida yechildi. Qolganlari esa nazoratga olinib, mas’ullarga aniq muddat bilan topshirildi.\n🩺 Qabul doirasida aholiga sog‘lom turmush tarzi, kasalliklarning oldini olish va o‘z vaqtida profilaktik ko‘rikdan o‘tish haqida tushuntirish ishlari ham olib borildi.\n\n📅 Bunday sayyor qabullar tumandagi mahallalarda bosqichma-bosqich davom etadi.\n📞 Taklif va murojaatlaringiz bo‘lsa, biz bilan bog‘laning +998771023273."
+      },
+      "image": "sayyor-qabul.jpg"
+    },
+    {
       "date": "2026-12-14",
       "image": "",
-      "title": { "uz": "Sayt ishga tushirildi", "oz": "Сайт ишга туширилди", "ru": "Сайт запущен" },
+      "title": {
+        "uz": "Sayt ishga tushirildi",
+        "oz": "Сайт ишга туширилди",
+        "ru": "Сайт запущен"
+      },
       "body": {
         "uz": "Bo'limning rasmiy veb-sayti ishga tushirildi. Endi murojaatlarni onlayn yuborish mumkin.",
         "oz": "Бўлимнинг расмий веб-сайти ишга туширилди. Энди мурожаатларни онлайн юбориш мумкин.",
